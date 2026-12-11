@@ -1,0 +1,86 @@
+@exam_prep_HostAddress = http://localhost:5075
+@clientId = 1
+@loanId = 1
+
+GET {{exam_prep_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{exam_prep_HostAddress}}/api/clients
+Content-Type: application/json
+
+{
+  "FirstName": "Ivan",
+  "LastName": "Petrov",
+  "PhoneNumber": "+359889123765",
+  "Email": "ivan@example.com"
+}
+
+###
+
+GET {{exam_prep_HostAddress}}/api/clients?search=Petrov
+Accept: application/json
+
+###
+
+GET {{exam_prep_HostAddress}}/api/clients/{{clientId}}
+Accept: application/json
+
+###
+
+PUT {{exam_prep_HostAddress}}/api/clients
+Content-Type: application/json
+
+{
+  "Id": {{clientId}},
+  "FirstName": "Ivan",
+  "LastName": "Petrov",
+  "PhoneNumber": "+359889123765",
+  "Email": "ivan.petrov@example.com"
+}
+
+###
+
+DELETE {{exam_prep_HostAddress}}/api/clients?id={{clientId}}
+
+### Create a loan (set clientId to an existing client's ID)
+
+POST {{exam_prep_HostAddress}}/api/loans
+Content-Type: application/json
+
+{
+  "ClientId": {{clientId}},
+  "ReceivedAt": "2026-01-30T00:00:00Z",
+  "TotalAmount": 200,
+  "ReturnedAmount": 0
+}
+
+### List all loans
+
+GET {{exam_prep_HostAddress}}/api/loans
+
+### List loans for one client
+
+GET {{exam_prep_HostAddress}}/api/loans?clientId={{clientId}}
+
+### Get one loan (set loanId to the ID from the create response)
+
+GET {{exam_prep_HostAddress}}/api/loans/{{loanId}}
+
+### Update a loan
+
+PUT {{exam_prep_HostAddress}}/api/loans
+Content-Type: application/json
+
+{
+  "Id": {{loanId}},
+  "ClientId": {{clientId}},
+  "ReceivedAt": "2026-01-30T00:00:00Z",
+  "TotalAmount": 200,
+  "ReturnedAmount": 100
+}
+
+### Delete a loan
+
+DELETE {{exam_prep_HostAddress}}/api/loans?id={{loanId}}
